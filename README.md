@@ -16,7 +16,13 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Download [Credit Card Fraud Detection from Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and extract **data/creditcard.csv**. Keep its original header. The CSV and local model are excluded from Git.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. The repository includes the [full dataset](data/creditcard.zip). Run this command once from the project root to extract `data/creditcard.csv`.
+
+```bash
+python -m zipfile -e data/creditcard.zip data
+```
+
+See the [dataset source and licenses](data/README.md). Git ignores the extracted CSV and local model.
 
 ```bash
 python -m notebook notebooks/01_explore.ipynb

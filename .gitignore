@@ -4,6 +4,8 @@ models/*
 !models/.gitkeep
 *.csv
 *.zip
+!data/creditcard.zip
+!data/README.md
 .env*
 .venv/
 __pycache__/
