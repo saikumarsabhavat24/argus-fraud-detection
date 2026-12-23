@@ -1,0 +1,11 @@
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+*.csv
+*.zip
+.env*
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
