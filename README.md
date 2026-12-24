@@ -2,7 +2,7 @@
 
 Argus scores one transaction at a time. It estimates the probability of fraud, compares the cost of three actions and shows which features moved the model score. The Streamlit app replays historical payments. It has no connection to a live payment processor.
 
-[Open the Streamlit dashboard](https://553b2757955c8191926196cee007ac13--3000--preview.chatgpt.site/) (private preview for the workspace owner) · [Run Argus locally](#run-locally)
+[Open the Streamlit dashboard](https://argus-fraud-detection-xna3ahey49zapdv9sdagbb.streamlit.app/) · [Run Argus locally](#run-locally)
 
 ![Training counts and amount distributions](reports/distribution.png)
 
