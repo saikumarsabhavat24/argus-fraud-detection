@@ -19,13 +19,17 @@ bundle = joblib.load(path)
 @st.cache_data
 def load_rows(filename, modified):
     # The file timestamp invalidates the cache when the CSV changes.
-    return pd.read_csv(filename, usecols=COLUMNS + ["Time", "Class"])
+    # Pandas reads the single CSV inside the ZIP without extracting it.
+    rows = pd.read_csv(filename, usecols=COLUMNS + ["Time", "Class"])
+    # Cache just the test period used for replay.
+    return rows[rows.Time >= rows.Time.quantile(0.8)].copy()
 
 
 data = Path("data/creditcard.csv")
-if data.exists():
+if not data.is_file():
+    data = Path("data/creditcard.zip")
+if data.is_file():
     rows = load_rows(data, data.stat().st_mtime)
-    rows = rows[rows.Time >= rows.Time.quantile(0.8)]
     if st.checkbox("Browse known fraud examples only"):
         rows = rows[rows.Class == 1]
     number = st.number_input("Example number", 1, len(rows), 1)
